@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Art Appreciation – 75-Item Practice Examination</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Utility Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">AA</span>
+        <div class="brand-text">
+          <span class="brand-title">Art Appreciation</span>
+          <span class="brand-meta">75-Item Practice Exam</span>
+        </div>
+      </div>
+
+      <div class="topbar-metrics" aria-label="Exam status">
+        <div class="metric-pill" title="Answered questions">
+          <span class="metric-label">Progress</span>
+          <strong class="metric-value mono" id="progressText">0 / 75</strong>
+        </div>
+        <button
+          type="button"
+          class="metric-pill metric-btn"
+          id="timerToggleBtn"
+          title="Click to pause or resume timer"
+          aria-label="Toggle exam timer"
+        >
+          <span class="metric-label" id="timerStateLabel">Time</span>
+          <strong class="metric-value mono" id="timerDisplay">00:00</strong>
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="mode-switch" role="group" aria-label="Study mode">
+          <button type="button" class="mode-btn is-active" data-mode="exam" id="modeExamBtn">
+            Exam Mode
+          </button>
+          <button type="button" class="mode-btn" data-mode="study" id="modeStudyBtn">
+            Study Mode
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="navDrawerBtn"
+          aria-label="Open question map"
+          title="Question Map (1–75)"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggleBtn"
+          aria-label="Toggle dark mode"
+          title="Toggle light or dark theme"
+        >
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin continuous progress track -->
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressBarFill"></div>
+    </div>
+  </header>
+
+  <!-- Editorial Masthead -->
+  <section class="masthead">
+    <div class="container">
+      <div class="masthead-grid">
+        <div class="masthead-copy">
+          <div class="meta-chips">
+            <span class="chip">75 Questions</span>
+            <span class="chip">College Level</span>
+            <span class="chip">With Answer Key</span>
+          </div>
+          <h1>Art Appreciation<br /><em>Practice Examination</em></h1>
+          <p class="lead">
+            Read each question carefully. Choose the best answer for Multiple Choice,
+            determine whether each statement is True or False, and supply the missing
+            term for Fill in the Blanks.
+          </p>
+          <p class="scope-note">
+            Based exclusively on the uploaded <em>Art Appreciation Final Exam Reviewer</em>.
+            Covers Art History, Fine Art Media and Techniques, Architecture, Time-Based Art,
+            Digital Technology, and Research and Evaluation of Art Information.
+          </p>
+        </div>
+
+        <aside class="masthead-panel" aria-label="Examination overview">
+          <div class="panel-row">
+            <span class="panel-k">Part I</span>
+            <span class="panel-v">Multiple Choice</span>
+            <span class="panel-c mono">25 items</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-k">Part II</span>
+            <span class="panel-v">True or False</span>
+            <span class="panel-c mono">25 items</span>
+          </div>
+          <div class="panel-row">
+            <span class="panel-k">Part III</span>
+            <span class="panel-v">Fill in the Blanks</span>
+            <span class="panel-c mono">25 items</span>
+          </div>
+          <div class="panel-actions">
+            <button type="button" class="btn btn-primary" id="startExamBtn">
+              Begin Examination
+            </button>
+            <button type="button" class="btn btn-ghost" id="printExamBtn">
+              Print Sheet
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- View Navigation Tabs -->
+  <nav class="view-nav" aria-label="Examination sections">
+    <div class="container view-nav-inner">
+      <div class="tab-strip" role="tablist">
+        <button type="button" role="tab" class="tab-btn is-active" data-view="exam" aria-selected="true">
+          Practice Exam
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-view="key" aria-selected="false">
+          Answer Key &amp; Explanations
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-view="assessment" aria-selected="false">
+          Self-Assessment
+        </button>
+      </div>
+
+      <div class="exam-subbar" id="examSubbar">
+        <div class="part-filter" role="group" aria-label="Filter by part">
+          <button type="button" class="pill-btn is-active" data-part="all">All (75)</button>
+          <button type="button" class="pill-btn" data-part="part1">Part I (1–25)</button>
+          <button type="button" class="pill-btn" data-part="part2">Part II (26–50)</button>
+          <button type="button" class="pill-btn" data-part="part3">Part III (51–75)</button>
+        </div>
+
+        <div class="status-filter" role="group" aria-label="Filter by question state">
+          <button type="button" class="pill-btn is-active" data-status="all">All</button>
+          <button type="button" class="pill-btn" data-status="unanswered">Unanswered</button>
+          <button type="button" class="pill-btn" data-status="flagged">Flagged (<span id="flaggedCount">0</span>)</button>
+          <button type="button" class="pill-btn hidden" data-status="incorrect" id="incorrectFilterBtn">
+            Missed (<span id="missedCount">0</span>)
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="main-wrap container">
+    <!-- ================================================================ -->
+    <!-- VIEW 1: INTERACTIVE PRACTICE EXAM                                -->
+    <!-- ================================================================ -->
+    <section id="view-exam" class="view-section is-active" aria-label="Practice Examination">
+      <!-- Graded Result Banner (hidden until submitted) -->
+      <div id="resultBanner" class="result-banner hidden" role="status" aria-live="polite">
+        <div class="result-banner-main">
+          <div>
+            <p class="result-kicker">Examination Graded</p>
+            <h2 class="result-headline">
+              <span class="mono" id="bannerScore">0 / 75</span>
+              <span class="result-pct mono" id="bannerPct">0.00%</span>
+            </h2>
+            <p class="result-verdict" id="bannerVerdict"></p>
+          </div>
+          <div class="result-breakdown">
+            <div class="bd-item">
+              <span>Part I · MC</span>
+              <strong class="mono" id="bdPart1">0 / 25</strong>
+            </div>
+            <div class="bd-item">
+              <span>Part II · T/F</span>
+              <strong class="mono" id="bdPart2">0 / 25</strong>
+            </div>
+            <div class="bd-item">
+              <span>Part III · Blanks</span>
+              <strong class="mono" id="bdPart3">0 / 25</strong>
+            </div>
+          </div>
+        </div>
+        <div class="result-banner-actions">
+          <button type="button" class="btn btn-secondary" id="reviewMissedBtn">
+            Review Missed Items
+          </button>
+          <button type="button" class="btn btn-secondary" id="openAssessmentBtn">
+            View Self-Assessment
+          </button>
+          <button type="button" class="btn btn-ghost" id="retakeFromBannerBtn">
+            Retake Exam
+          </button>
+        </div>
+      </div>
+
+      <!-- Study Mode Helper Notice -->
+      <div id="studyModeNotice" class="mode-notice hidden">
+        <strong>Study Mode Active:</strong> Answers reveal immediate feedback and explanations as you work. Switch back to <em>Exam Mode</em> anytime for a timed, spoiler-free run.
+      </div>
+
+      <div class="exam-layout">
+        <!-- Questions Column -->
+        <div class="questions-column">
+          <div id="questionsContainer"></div>
+
+          <div id="emptyFilterState" class="empty-state hidden">
+            <h3>No questions match this filter</h3>
+            <p>All items in this category have been resolved, or none are flagged right now.</p>
+            <button type="button" class="btn btn-secondary" id="clearFiltersBtn">Show All Questions</button>
+          </div>
+
+          <!-- Bottom Submit Bar -->
+          <div class="exam-footer-bar" id="examFooterBar">
+            <div class="footer-status">
+              <strong class="mono" id="footerAnsweredText">0 of 75 answered</strong>
+              <span id="footerHint">You can submit anytime, even with unanswered items.</span>
+            </div>
+            <div class="footer-actions">
+              <button type="button" class="btn btn-ghost" id="resetExamBtn">Reset Exam</button>
+              <button type="button" class="btn btn-primary" id="submitExamBtn">Submit &amp; Grade Exam</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Desktop Sidebar: Question Map -->
+        <aside class="sidebar-map" id="sidebarMap" aria-label="Question navigator">
+          <div class="sidebar-card">
+            <div class="sidebar-head">
+              <div>
+                <h3>Question Map</h3>
+                <p class="sidebar-sub">Jump directly to any item</p>
+              </div>
+              <button type="button" class="icon-btn sidebar-close" id="closeSidebarBtn" aria-label="Close question map">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M18 6L6 18M6 6l12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="map-legend">
+              <span><i class="dot dot-answered"></i> Answered</span>
+              <span><i class="dot dot-flagged"></i> Flagged</span>
+              <span><i class="dot dot-correct"></i> Correct</span>
+              <span><i class="dot dot-wrong"></i> Missed</span>
+            </div>
+
+            <div class="map-group">
+              <h4>Part I · Multiple Choice</h4>
+              <div class="map-grid" id="mapPart1"></div>
+            </div>
+            <div class="map-group">
+              <h4>Part II · True or False</h4>
+              <div class="map-grid" id="mapPart2"></div>
+            </div>
+            <div class="map-group">
+              <h4>Part III · Fill in the Blanks</h4>
+              <div class="map-grid" id="mapPart3"></div>
+            </div>
+
+            <div class="sidebar-actions">
+              <button type="button" class="btn btn-primary btn-full" id="sidebarSubmitBtn">
+                Submit &amp; Grade
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 2: ANSWER KEY & EXPLANATIONS                                -->
+    <!-- ================================================================ -->
+    <section id="view-key" class="view-section" aria-label="Answer Key and Explanations">
+      <div class="key-header">
+        <div>
+          <h2>Answer Key and Explanations</h2>
+          <p class="section-sub">
+            Try answering all 75 questions before checking this section. The explanations are intentionally brief to make reviewing easier.
+          </p>
+        </div>
+        <div class="key-controls">
+          <label class="search-wrap">
+            <span class="sr-only">Search answer key</span>
+            <input
+              type="search"
+              id="keySearchInput"
+              class="search-input"
+              placeholder="Search term, artist, or keyword..."
+            />
+          </label>
+          <button type="button" class="btn btn-secondary" id="toggleKeyBlurBtn">
+            Hide Answers
+          </button>
+        </div>
+      </div>
+
+      <div id="keySpoilerGuard" class="spoiler-guard hidden">
+        <div class="spoiler-guard-box">
+          <h3>Ready to view the Answer Key?</h3>
+          <p>
+            You currently have an unsubmitted exam in progress. Revealing the answer key will show all 75 answers and explanations.
+          </p>
+          <div class="spoiler-actions">
+            <button type="button" class="btn btn-primary" id="revealKeyBtn">Reveal Answer Key</button>
+            <button type="button" class="btn btn-ghost" id="returnToExamBtn">Return to Exam</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="keyContent" class="key-content"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- VIEW 3: SUGGESTED SELF-ASSESSMENT                                -->
+    <!-- ================================================================ -->
+    <section id="view-assessment" class="view-section" aria-label="Suggested Self-Assessment">
+      <div class="assessment-grid">
+        <div class="assessment-card">
+          <h2>Suggested Self-Assessment</h2>
+          <p class="section-sub">
+            Use your score to identify which topics need additional review. Scores sync automatically when you submit the interactive exam, or you can enter your scores manually below.
+          </p>
+
+          <div class="score-inputs">
+            <div class="score-field">
+              <label for="scorePart1">Part I – Multiple Choice</label>
+              <div class="score-input-group">
+                <input type="number" id="scorePart1" min="0" max="25" value="0" inputmode="numeric" />
+                <span class="mono">/ 25</span>
+              </div>
+              <div class="mini-bar"><div class="mini-bar-fill" id="barPart1"></div></div>
+            </div>
+
+            <div class="score-field">
+              <label for="scorePart2">Part II – True or False</label>
+              <div class="score-input-group">
+                <input type="number" id="scorePart2" min="0" max="25" value="0" inputmode="numeric" />
+                <span class="mono">/ 25</span>
+              </div>
+              <div class="mini-bar"><div class="mini-bar-fill" id="barPart2"></div></div>
+            </div>
+
+            <div class="score-field">
+              <label for="scorePart3">Part III – Fill in the Blanks</label>
+              <div class="score-input-group">
+                <input type="number" id="scorePart3" min="0" max="25" value="0" inputmode="numeric" />
+                <span class="mono">/ 25</span>
+              </div>
+              <div class="mini-bar"><div class="mini-bar-fill" id="barPart3"></div></div>
+            </div>
+          </div>
+
+          <div class="assessment-actions">
+            <button type="button" class="btn btn-secondary" id="syncExamScoresBtn">
+              Sync from Graded Exam
+            </button>
+            <button type="button" class="btn btn-ghost" id="resetScoresBtn">
+              Reset scores
+            </button>
+          </div>
+        </div>
+
+        <div class="assessment-summary">
+          <div class="total-card">
+            <span class="total-label">Total Score</span>
+            <div class="total-big mono" id="totalScoreDisplay">0/75</div>
+            <div class="total-pct mono" id="totalPctDisplay">0.00%</div>
+            <p class="total-feedback" id="totalFeedbackDisplay">
+              More review is recommended. Revisit the major topics before retaking the quiz.
+            </p>
+          </div>
+
+          <div class="recommendation-card">
+            <h3>My Recommendation</h3>
+            <p>
+              Pay particular attention to distinguishing similar concepts, especially:
+            </p>
+            <ul class="contrast-list">
+              <li><strong>Romanesque vs. Gothic</strong> architecture</li>
+              <li><strong>Analytic vs. Synthetic Cubism</strong></li>
+              <li><strong>Buon fresco vs. Fresco secco</strong></li>
+              <li><strong>The three levels of source materials</strong></li>
+            </ul>
+            <p class="rec-footnote">
+              These are good topics to test your understanding beyond simple memorization.
+              <strong>Good luck on your exam! You've got this.</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Art Appreciation – 75-Item Practice Examination</span>
+      <span>College Level · Based on the Art Appreciation Final Exam Reviewer</span>
+    </div>
+  </footer>
+
+  <!-- Mobile backdrop for sidebar drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">Confirm Action</h3>
+      <p id="modalBody"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="modalCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="modalConfirmBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
